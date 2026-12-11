@@ -1,0 +1,22 @@
+{
+  "name": "orangehrm-playwright-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LokeshwaranNammalvar/Orange-HRM-Automation-Testing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/LokeshwaranNammalvar/Orange-HRM-Automation-Testing/issues"
+  },
+  "homepage": "https://github.com/LokeshwaranNammalvar/Orange-HRM-Automation-Testing#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
