@@ -29,7 +29,8 @@ test.describe('PIM', () => {
     const id = ids.map(value => value.trim()).find(Boolean);
     expect(id).toBeTruthy();
     await pim.find(id);
-    await expect(pim.rows.first().getByRole('cell').nth(1)).toHaveText(id);
+    await expect(pim.rows).toHaveCount(1);
+    await expect(pim.rows.getByRole('cell').nth(1)).toHaveText(id);
   });
 
   test('TC_PIM_004 - No employee for missing ID', async ({ pim }) => {

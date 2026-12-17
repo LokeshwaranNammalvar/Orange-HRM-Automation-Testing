@@ -54,11 +54,11 @@ To follow a test end to end, start with `TC_ADMIN_003` in `tests/admin.spec.js`.
 
 ## Execution summary
 
-The final Chromium run passed all 53 cases in 4.1 minutes with two workers, zero failures and zero skips. Run `npm test -- --workers=2` to use the same worker count. The cloud test machine required a local TLS certificate exception for this demo. Normal certificate verification is enabled by default.
+The final Chromium run passed all 53 cases in 4.7 minutes with two workers, zero failures and zero skips. Run `npm test -- --workers=2` to use the same worker count. The cloud test machine required a local TLS certificate exception for this demo. Normal certificate verification is enabled by default.
 
 ## Public demo limitations
 
 - Shared records, account settings and availability change. The employee and candidate searches use current rows. These tests need populated lists. The recruitment status test expects at least one candidate with the selected status.
-- Leave searches can return no records. The date test uses the displayed start date as both endpoints. The status test checks that the selection persists after search. An empty list provides no rows to check.
+- Leave searches can return no records. The date test uses the displayed start date as both endpoints. The status test checks the selected filters and verifies each visible result against the selected statuses. An empty list provides no rows to check.
 - Admin and My Info tests never save changes. The PIM creation, details, update and delete tests each create their own temporary employee. Cleanup checks both the generated ID and surname before deleting a row. If a run is interrupted or the demo is unavailable, check the trace for the generated values before attempting manual cleanup.
 - No real email is sent by the password reset navigation test. It stops at the reset form.

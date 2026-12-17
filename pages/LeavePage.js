@@ -8,6 +8,7 @@ export class LeavePage {
     this.to = field(page, 'To Date').getByRole('textbox');
     this.statuses = page.locator('.oxd-multiselect-chips-area');
     this.result = page.locator('span').filter({ hasText: /Records? Found/ });
+    this.rows = page.getByRole('row').filter({ has: page.getByRole('cell') });
     this.reset = page.getByRole('button', { name: 'Reset' });
   }
 
