@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test';
 import { existsSync } from 'node:fs';
 
-if (existsSync('.env')) process.loadEnvFile();
+const envFile = new URL('./.env', import.meta.url);
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 export default defineConfig({
   testDir: './tests',

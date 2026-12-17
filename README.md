@@ -15,6 +15,12 @@ npx playwright install chromium
 
 Copy `.env.example` to `.env` in the project root. Set `ORANGEHRM_USERNAME` and `ORANGEHRM_PASSWORD` to the demo credentials displayed on the login page. Use only the public demo account. Environment variables set in your shell take priority over the file.
 
+### Why the login form may show Required
+
+Cases TC_LOGIN_005 through TC_LOGIN_007 intentionally submit one or both fields empty. To watch a successful login alone, run `npx playwright test tests/login.spec.js -g TC_LOGIN_001 --headed`.
+
+If a setting is missing or blank, check that the file is named `.env` (not `.env.txt`) beside `playwright.config.js`. Fill both values using the public login page. Check for shell variables overriding the file and restart any open Playwright UI session after editing it.
+
 ## Running tests
 
 | Command | Purpose |

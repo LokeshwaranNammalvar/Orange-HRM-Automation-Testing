@@ -1,3 +1,11 @@
+function credential(name) {
+  const value = process.env[name];
+  if (!value?.trim()) {
+    throw new Error(name + ' is missing or blank. Set it in the project .env file or your shell.');
+  }
+  return value;
+}
+
 export class LoginPage {
   constructor(page) {
     this.page = page;
@@ -12,10 +20,10 @@ export class LoginPage {
     await this.page.goto('/web/index.php/auth/login');
   }
 
-  async login(username = process.env.ORANGEHRM_USERNAME, password = process.env.ORANGEHRM_PASSWORD) {
-    if (username === undefined || password === undefined) {
-      throw new Error('Set ORANGEHRM_USERNAME and ORANGEHRM_PASSWORD in .env before running login tests.');
-    }
+  async login(
+    username = credential('ORANGEHRM_USERNAME'),
+    password = credential('ORANGEHRM_PASSWORD'),
+  ) {
     await this.username.fill(username);
     await this.password.fill(password);
     await this.submit.click();
